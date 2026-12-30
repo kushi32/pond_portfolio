@@ -6,6 +6,8 @@
 
 [visit the pond](https://kushi32.github.io/pond_portfolio/)
 
+![demo](demo.gif)
+
 </div>
 
 ## about
