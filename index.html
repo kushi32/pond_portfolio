@@ -8,10 +8,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%}#gl{opacity:.35;mix-blend-m
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 #bg{position:fixed;inset:-6%;background:url(water.webp?v=3) center/cover;filter:saturate(1.05);animation:drift 24s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.02) translate(-1%,-1%)}to{transform:scale(1.08) translate(1%,1%)}}h1{position:fixed;top:22px;left:0;right:0;text-align:center;color:#fff;font-weight:300;letter-spacing:.55em;font-size:42px;font-style:italic;text-shadow:0 2px 20px #000;z-index:3}</style></head>
 <body><div id=bg></div><canvas id=gl></canvas><canvas id=c></canvas><h1>POND</h1>
-<a class=pad style="left:16%;top:32%" href="https://github.com/kushi32/mini_jarvis"><img src=pad.png></a>
-<a class=pad style="left:82%;top:30%" href="https://github.com/kushi32/spider-web"><img src=pad2.png style="animation-delay:-2s"></a>
-<a class=pad style="left:20%;top:76%" href="https://github.com/kushi32/hand-globe"><img src=pad3.png style="animation-delay:-3s"></a>
-<a class=pad style="left:80%;top:76%" href="https://github.com/kushi32/gesture-volume"><img src=pad4.png style="animation-delay:-1s"></a>
+
+
+
+
+<a class=pad style="left:16%;top:32%;width:230px;height:230px" href="https://github.com/kushi32/mini_jarvis"><img src=pad.png></a>
+<a class=pad style="left:82%;top:28%;width:180px;height:180px" href="https://github.com/kushi32/spider-web"><img src=pad2.png style="transform:scaleX(-1) rotate(40deg)"></a>
+<a class=pad style="left:20%;top:78%;width:200px;height:200px" href="https://github.com/kushi32/hand-globe"><img src=pad2.png style="transform:rotate(140deg)"></a>
+<a class=pad style="left:80%;top:76%;width:160px;height:160px" href="https://github.com/kushi32/gesture-volume"><img src=pad2.png style="transform:scaleX(-1) rotate(220deg)"></a>
 <script>
 // water caustics shader
 const gl=document.getElementById('gl').getContext('webgl');
@@ -35,7 +39,7 @@ const uR=gl.getUniformLocation(prog,'r'),uT=gl.getUniformLocation(prog,'t'),uM=g
 // koi sprites
 const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,mx=innerWidth/2,my=innerHeight/2;
 function rs(){W=cv.width=gl.canvas.width=innerWidth;H=cv.height=gl.canvas.height=innerHeight;gl.viewport(0,0,W,H)}addEventListener('resize',rs);rs();
-let trail=[];addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;trail.push({x:mx,y:my,r:4,a:.55});if(trail.length>90)trail.shift()});
+let trail=[];addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;document.getElementById('bg').style.transform=`translate(${(mx/innerWidth-.5)*-30}px,${(my/innerHeight-.5)*-30}px) scale(1.1)`;trail.push({x:mx,y:my,r:4,a:.55});if(trail.length>90)trail.shift()});
 const img=new Image();img.src='koi.png';
 const fish=Array.from({length:5},(_,i)=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:1.1+Math.random()*.8,off:i*53,scale:.75+Math.random()*.5,hue:i*18-30}));
 function frame(t){
@@ -51,7 +55,7 @@ function frame(t){
    x.filter=`hue-rotate(${f.hue}deg) drop-shadow(0 14px 14px rgba(0,0,0,.45))`;
    const w=150*f.scale,h=190*f.scale;const slices=24;
    for(let s=0;s<slices;s++){const sy=img.height*s/slices,sh=img.height/slices;
-    const bend=Math.sin(t/180+f.off+s*.45)*10*(s/slices);
+    const bend=Math.sin(t/150+f.off+s*.55)*16*(s/slices)- (s/slices)*(s/slices)*18;
     x.drawImage(img,0,sy,img.width,sh,-w/2+bend,-h/2+h*s/slices,w,h/slices+1)}
    x.restore()}});
  requestAnimationFrame(frame)}requestAnimationFrame(frame);
