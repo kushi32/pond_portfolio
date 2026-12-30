@@ -23,3 +23,4 @@ javascript, canvas, webgl shaders
 - fluid ripple simulation in a shader
 - steering fish so they wander naturally
 - layering water, fish and pads so pads float above
+ ✨
