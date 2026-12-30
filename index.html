@@ -268,12 +268,22 @@ function swim(f,dt){
     const j=N>>1;
     for(const [ox,oy] of [[o.x,o.y],[o.nx[j],o.ny[j]]]){const X=f.x-ox,Y=f.y-oy,r=Math.hypot(X,Y)||1,k=Math.max(0,1-r/(L*.8));dx+=X/r*k*1.5;dy+=Y/r*k*1.5;}
   }
-  // 4. a still cursor makes them a little curious, a fast one makes them move off
+  // 4. a calm cursor draws them in to gather around it, a fast one makes them move off
   let hurry=0;const X=mouse.x-f.x,Y=mouse.y-f.y,r=Math.hypot(X,Y)||1;
-  if(r<unit*1.5){
-    const k=1-r/(unit*1.5);
-    if(mouse.speed>500){dx-=X/r*k*1.6;dy-=Y/r*k*1.6;hurry=k;}
-    else if(r>unit*.5){dx+=X/r*.45;dy+=Y/r*.45;}
+  if(mouse.x>-1000){
+    if(mouse.speed>500&&r<unit*1.5){
+      const k=1-r/(unit*1.5);dx-=X/r*k*1.6;dy-=Y/r*k*1.6;hurry=k;
+    }else{
+      // each koi aims for its own spot in a loose ring around the cursor,
+      // so they gather nearby instead of piling onto one point
+      const tx=Math.max(L*.7,Math.min(W-L*.7,mouse.x+Math.cos(f.seed*2.3)*unit*.5));
+      const ty=Math.max(L*.7,Math.min(H-L*.7,mouse.y+Math.sin(f.seed*2.3)*unit*.38));
+      const GX=tx-f.x,GY=ty-f.y,gr=Math.hypot(GX,GY)||1;
+      const pull=gr>unit*.35?1.5:.35;          // strong from afar, gentle once close
+      dx+=GX/gr*pull;dy+=GY/gr*pull;
+      if(gr<unit*.45){dx+=-GY/gr*.55*f.flip;dy+=GX/gr*.55*f.flip;}  // mill around slowly
+      hurry=Math.min(.35,gr/(unit*3)*.35);     // swim a little faster to get there
+    }
   }
   // 5. turn like a body with weight: never faster than its own turning circle
   const lim=Math.max(.32,f.sp/(L*.62)),want=Math.max(-lim,Math.min(lim,turn(Math.atan2(dy,dx)-f.a)*.9));
