@@ -24,3 +24,4 @@ javascript, canvas, webgl shaders
 - steering fish so they wander naturally
 - layering water, fish and pads so pads float above
  ✨
+Thanks for visiting the pond! 🐠
