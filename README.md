@@ -1,14 +1,23 @@
 <div align="center">
 
-# 🐠 pond portfolio
+# pond portfolio
 
-Koi fish follow your cursor around a pond, lily pads link to projects.
+🐠 koi pond portfolio, fish swim and water flows with your cursor
+
+[visit the pond](https://kushi32.github.io/pond_portfolio/)
 
 </div>
 
-<details>
-<summary><b>how it works</b></summary>
+## about
 
-Each fish steers gradually toward a point orbiting your cursor, so it swims in curves instead of snapping to the pointer. Bubbles rise, pads scale on hover.
+a calm top-down koi pond. move your cursor and the water ripples and flows, koi wander the pond, lily pads link to projects.
 
-</details>
+## built with
+
+javascript, canvas, webgl shaders
+
+## what i learned
+
+- fluid ripple simulation in a shader
+- steering fish so they wander naturally
+- layering water, fish and pads so pads float above
