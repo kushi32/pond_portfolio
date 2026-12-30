@@ -1,17 +1,17 @@
-<!doctype html><html><head><meta charset="utf-8"><title>pond</title>
-<style>body{margin:0;overflow:hidden;background:#0a4a52 url(water.webp) center/cover;font-family:Georgia,serif}
+<!doctype html><html><head><meta charset="utf-8"><title>pond</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>body{margin:0;overflow:hidden;background:#0a4a52 url(water.webp) center/cover;font-family:'Cormorant Garamond',Georgia,serif}
 canvas{position:fixed;inset:0;width:100%;height:100%}#gl{opacity:.35;mix-blend-mode:overlay}
 .pad{position:absolute;width:190px;height:190px;transform:translate(-50%,-50%);text-decoration:none}
 .pad img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #0008);animation:bob 5s ease-in-out infinite}
 .pad span{position:absolute;inset:auto 0 18px;text-align:center;color:#fff;text-shadow:0 2px 12px #000;letter-spacing:.12em}
 .pad:hover img{transform:scale(1.06)}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-h1{position:fixed;top:22px;left:0;right:0;text-align:center;color:#fff;font-weight:300;letter-spacing:.5em;text-shadow:0 2px 20px #000;z-index:3}</style></head>
+h1{position:fixed;top:22px;left:0;right:0;text-align:center;color:#fff;font-weight:300;letter-spacing:.55em;font-size:42px;font-style:italic;text-shadow:0 2px 20px #000;z-index:3}</style></head>
 <body><canvas id=gl></canvas><canvas id=c></canvas><h1>POND</h1>
-<a class=pad style="left:16%;top:32%" href="https://github.com/kushi32/mini_jarvis"><img src=pad.png><span>mini jarvis</span></a>
-<a class=pad style="left:82%;top:30%" href="https://github.com/kushi32/spider-web"><img src=pad2.png style="animation-delay:-2s"><span>spider web</span></a>
-<a class=pad style="left:20%;top:76%" href="https://github.com/kushi32/hand-globe"><img src=pad3.png style="animation-delay:-3s"><span>hand globe</span></a>
-<a class=pad style="left:80%;top:76%" href="https://github.com/kushi32/gesture-volume"><img src=pad4.png style="animation-delay:-1s"><span>gesture volume</span></a>
+<a class=pad style="left:16%;top:32%" href="https://github.com/kushi32/mini_jarvis"><img src=pad.png></a>
+<a class=pad style="left:82%;top:30%" href="https://github.com/kushi32/spider-web"><img src=pad2.png style="animation-delay:-2s"></a>
+<a class=pad style="left:20%;top:76%" href="https://github.com/kushi32/hand-globe"><img src=pad3.png style="animation-delay:-3s"></a>
+<a class=pad style="left:80%;top:76%" href="https://github.com/kushi32/gesture-volume"><img src=pad4.png style="animation-delay:-1s"></a>
 <script>
 // water caustics shader
 const gl=document.getElementById('gl').getContext('webgl');
@@ -44,9 +44,9 @@ function frame(t){
  trail.forEach((p,i)=>{p.r+=1.6;p.a*=.965;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.strokeStyle=`rgba(220,255,240,${p.a})`;x.lineWidth=2;x.stroke()});trail=trail.filter(p=>p.a>.02);
  // ripples
  for(let i=0;i<3;i++){const r=((t/16+i*38)%114);x.beginPath();x.arc(mx,my,r,0,7);x.strokeStyle=`rgba(255,255,255,${.4-r/300})`;x.lineWidth=2;x.stroke()}
- fish.forEach(f=>{const tx=mx+Math.cos(t/1100+f.off)*130,ty=my+Math.sin(t/950+f.off)*95;
+ fish.forEach(f=>{const wanderX=W*(.5+.42*Math.sin(t/5200+f.off*2)),wanderY=H*(.5+.38*Math.cos(t/6100+f.off*3));const near=Math.hypot(mx-f.x,my-f.y)<340;const tx=near?mx+Math.cos(t/1100+f.off)*130:wanderX,ty=near?my+Math.sin(t/950+f.off)*95:wanderY;
   let want=Math.atan2(ty-f.y,tx-f.x),d=want-f.a;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
-  f.a+=d*0.022;f.x+=Math.cos(f.a)*f.s;f.y+=Math.sin(f.a)*f.s;
+  f.a+=d*0.035+Math.sin(t/220+f.off)*0.012;const sp=f.s*(1+.45*Math.sin(t/300+f.off));f.x+=Math.cos(f.a)*sp;f.y+=Math.sin(f.a)*sp;
   if(img.complete){x.save();x.translate(f.x,f.y);x.rotate(f.a+Math.PI/2+Math.sin(t/160+f.off)*0.12);
    x.filter=`hue-rotate(${f.hue}deg) drop-shadow(0 14px 14px rgba(0,0,0,.45))`;
    const w=150*f.scale,h=190*f.scale;x.drawImage(img,-w/2,-h/2,w,h);x.restore()}});
