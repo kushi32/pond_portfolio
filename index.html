@@ -107,8 +107,8 @@ void main(){
   // pond floor: silt, algae and depth, even all the way to every edge
   float deep=fb(q*1.35+vec2(2.3,7.9)),weed=fb(q*3.1+vec2(11.,3.));
   vec3 mot=texture(bed,q*.62+.13).rgb*.6+texture(bed,mat2(.8,.6,-.6,.8)*q*1.45).rgb*.4;
-  vec3 col=mix(vec3(.018,.150,.140),vec3(.085,.475,.415),smoothstep(.22,.72,deep));
-  col=mix(col,vec3(.050,.170,.085),smoothstep(.50,.78,weed)*.55);
+  vec3 col=mix(vec3(.35,.75,.65),vec3(.65,.92,.82),smoothstep(.22,.72,deep));
+  col=mix(col,vec3(.45,.80,.55),smoothstep(.50,.78,weed)*.35);
   col*=.42+mot*1.35;
   // koi shadow on the floor, then the koi
   vec2 fu=q/asp,so=vec2(.022,-.036)/asp;
