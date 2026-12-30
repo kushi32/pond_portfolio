@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pond</title>
+<style>body{margin:0;overflow:hidden;background:linear-gradient(#0b3b4a,#06222e);font-family:system-ui;color:#e6f7ff}
+canvas{position:fixed;inset:0}.pad{position:absolute;width:150px;height:150px;border-radius:50% 50% 50% 8px;background:radial-gradient(circle at 35% 35%,#7fd08a,#2e7d4f);display:flex;align-items:center;justify-content:center;text-align:center;color:#06222e;font-weight:700;text-decoration:none;box-shadow:0 10px 30px #0008;transition:transform .3s}
+.pad:hover{transform:scale(1.08) rotate(-3deg)}h1{position:fixed;top:24px;left:0;right:0;text-align:center;font-weight:300;letter-spacing:.3em}</style></head>
+<body><canvas id=c></canvas><h1>~ pond ~</h1>
+<a class=pad style="left:12%;top:28%" href="https://github.com/kushi32/mini_jarvis">mini jarvis</a>
+<a class=pad style="left:42%;top:55%" href="https://github.com/kushi32/spider-web">spider web</a>
+<a class=pad style="left:72%;top:30%" href="https://github.com/kushi32/hand-globe">hand globe</a>
+<a class=pad style="left:62%;top:68%" href="https://github.com/kushi32/gesture-volume">gesture volume</a>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,mx=innerWidth/2,my=innerHeight/2;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const fish=Array.from({length:7},(_,i)=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.28,s:1.2+Math.random(),hue:[18,35,200,330,45,160,270][i],off:i*40}));
+const bubbles=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*4,s:.3+Math.random()}));
+function frame(t){x.clearRect(0,0,W,H);
+ bubbles.forEach(b=>{b.y-=b.s;if(b.y<0){b.y=H;b.x=Math.random()*W}x.beginPath();x.arc(b.x+Math.sin(t/700+b.r)*6,b.y,b.r,0,7);x.strokeStyle='#bfefff88';x.stroke()});
+ fish.forEach(f=>{const tx=mx+Math.cos(t/900+f.off)*90,ty=my+Math.sin(t/800+f.off)*70;
+  let want=Math.atan2(ty-f.y,tx-f.x),d=want-f.a;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
+  f.a+=d*0.03; f.x+=Math.cos(f.a)*f.s; f.y+=Math.sin(f.a)*f.s;
+  x.save();x.translate(f.x,f.y);x.rotate(f.a+Math.sin(t/120+f.off)*0.18);
+  x.fillStyle=`hsl(${f.hue} 80% 65%)`;x.beginPath();x.ellipse(0,0,22,9,0,0,7);x.fill();
+  x.beginPath();x.moveTo(-20,0);x.lineTo(-34,-10);x.lineTo(-34,10);x.closePath();x.fill();
+  x.fillStyle='#06222e';x.beginPath();x.arc(13,-3,2.5,0,7);x.fill();x.restore()});
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></body></html>
