@@ -49,6 +49,10 @@ function frame(t){
   f.a+=d*0.035+Math.sin(t/220+f.off)*0.012;const sp=f.s*(1+.45*Math.sin(t/300+f.off));f.x+=Math.cos(f.a)*sp;f.y+=Math.sin(f.a)*sp;
   if(img.complete){x.save();x.translate(f.x,f.y);x.rotate(f.a+Math.PI/2+Math.sin(t/160+f.off)*0.12);
    x.filter=`hue-rotate(${f.hue}deg) drop-shadow(0 14px 14px rgba(0,0,0,.45))`;
-   const w=150*f.scale,h=190*f.scale;x.drawImage(img,-w/2,-h/2,w,h);x.restore()}});
+   const w=150*f.scale,h=190*f.scale;const slices=24;
+   for(let s=0;s<slices;s++){const sy=img.height*s/slices,sh=img.height/slices;
+    const bend=Math.sin(t/180+f.off+s*.45)*10*(s/slices);
+    x.drawImage(img,0,sy,img.width,sh,-w/2+bend,-h/2+h*s/slices,w,h/slices+1)}
+   x.restore()}});
  requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
