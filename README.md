@@ -25,3 +25,12 @@ javascript, canvas, webgl shaders
 - layering water, fish and pads so pads float above
  ✨
 Thanks for visiting the pond! 🐠
+
+## how to run
+
+open the live pond linked above, or open `index.html` in a browser locally. no build step or install needed.
+
+- move your cursor to ripple the water and guide the koi
+- click a lily pad to open the project it links to
+
+
